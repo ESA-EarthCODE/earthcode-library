@@ -46,6 +46,7 @@ def create_product_stac_from_template(project_yaml, osc_path):
             product_license_link = None
 
         via_link = data.get("via_link", None)
+        authors = [(author['name'], author['url']) for author in data['authors']]
 
     product_metadata = ProductCollectionMetadata(
         product_id=data["id"],
@@ -67,6 +68,7 @@ def create_product_stac_from_template(project_yaml, osc_path):
         product_license=product_license,
         license_link=product_license_link,
         access_link=via_link,
+        authors=authors
     )
 
     product_collection = create_product_collection(product_metadata)

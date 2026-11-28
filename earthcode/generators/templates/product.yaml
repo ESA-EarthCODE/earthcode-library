@@ -51,3 +51,9 @@ extent:
 sci:doi: https://doi.org/10.12345/abc-r4nd0mn
 
 via_link: https://myplatform.com/products/cool-project-product
+
+authors:
+  - name: Author 1
+    url: orcid.com/author1
+  - name: Author 2
+    url: orcid.com/author2

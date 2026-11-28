@@ -187,7 +187,7 @@ def create_project_collection(project_metadata: ProjectCollectionMetadata) -> py
 
     collection.add_links(
         [
-            pystac.Link(rel="root", target="../../catalog.json", media_type="application/json", title="Open Science Catalog"),
+            pystac.Link(rel="root", target="../../catalog.json", media_type="application/json", title="Open Science Catalogue"),
             pystac.Link(rel="parent", target="../catalog.json", media_type="application/json", title="Projects"),
         ]
     )
@@ -236,6 +236,10 @@ def create_product_collection(product_metadata: ProductCollectionMetadata) -> py
         end_datetime=product_metadata.product_end_datetime,
     )
 
+    providers = [
+        pystac.Provider(name=name, roles=['producer'], url=url) for (name, url) in product_metadata.authors
+    ]
+
     collection = pystac.Collection(
         id=product_metadata.product_id,
         title=product_metadata.product_title,
@@ -243,11 +247,12 @@ def create_product_collection(product_metadata: ProductCollectionMetadata) -> py
         extent=extent,
         license=product_metadata.product_license,
         keywords=product_metadata.product_keywords,
+        providers=providers
     )
 
     collection.add_links(
         [
-            pystac.Link(rel="root", target="../../catalog.json", media_type="application/json", title="Open Science Catalog"),
+            pystac.Link(rel="root", target="../../catalog.json", media_type="application/json", title="Open Science Catalogue"),
             pystac.Link(rel="parent", target="../catalog.json", media_type="application/json", title="Products"),
             pystac.Link(
                 rel="related",
@@ -317,7 +322,7 @@ def create_workflow_record(workflow_metadata: WorkflowMetadata) -> dict:
         },
         "linkTemplates": [],
         "links": [
-            {"rel": "root", "href": "../../catalog.json", "type": "application/json", "title": "Open Science Catalog"},
+            {"rel": "root", "href": "../../catalog.json", "type": "application/json", "title": "Open Science Catalogue"},
             {"rel": "parent", "href": "../catalog.json", "type": "application/json", "title": "Workflows"},
             {
                 "rel": "related",
@@ -396,7 +401,7 @@ def create_experiment_record(experiment_metadata: ExperimentMetadata) -> dict:
         },
         "linkTemplates": [],
         "links": [
-            {"rel": "root", "href": "../../catalog.json", "type": "application/json", "title": "Open Science Catalog"},
+            {"rel": "root", "href": "../../catalog.json", "type": "application/json", "title": "Open Science Catalogue"},
             {"rel": "parent", "href": "../catalog.json", "type": "application/json", "title": "Experiments"},
             {
                 "rel": "related",
@@ -497,6 +502,7 @@ def generate_OSC_dummy_entries(id_extension: str = "+123"):
             access_link="https://opensciencedata.esa.int/stac-browser/#/external/https://s3.waw4-1.cloudferro.com/EarthCODE/Catalogs/4datlantic-ohc/collection.json",
             documentation_link="https://www.aviso.altimetry.fr/fileadmin/documents/data/tools/OHC-EEI/OHCATL-DT-035-MAG_EDD_V3.0.pdf",
             item_link="https://s3.waw4-1.cloudferro.com/EarthCODE/Catalogs/4datlantic-ohc/collection.json",
+            authors = [("ASD", "ORCID.com/ASD"), ("ASD2", "ORCID.com/ASD2")]
         )
     )
 

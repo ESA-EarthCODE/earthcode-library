@@ -89,6 +89,7 @@ def test_notebooks(catalog_root:Path):
         "product_doi": None,
         "project_id": project_id,
         "project_title": project_title,
+        "authors": [ ["Author1", "ORCID1"], ["Author2", "ORCID2"]],
         
     }
 
