@@ -152,6 +152,8 @@ class ProductCollectionMetadata(BaseModel):
         None,
         description="Title to the item.",
     )
+    authors: list[tuple] = Field(..., description="List of authors of the product and their ORCID ids.")
+
     
 
 

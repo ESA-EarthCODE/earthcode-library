@@ -311,6 +311,10 @@ def _require_technical_officer(ctx):
     else:
         _assert(ctx, False, "must have technical officer contact")
 
+def _require_provides(ctx):
+    # historical data needs to be updated before implementing
+    pass
+
 def _no_duplicated_links(ctx):
     links = [(l['rel'], l.get('title', ''), l['href']) for l in ctx['data'].get("links", [])]
     _assert(ctx, len(links) == len(set(links)), "There should be no duplciated links")
@@ -341,7 +345,9 @@ def _validate_project(ctx):
 
 
 def _validate_product(ctx):
+    
     data = ctx["data"]
+    
     _assert(ctx, data.get("type") == "Collection", "type must be 'Collection'")
     _has_extensions(ctx, ["osc"])
     _ensure_id_is_folder_name(ctx)
@@ -350,6 +356,8 @@ def _validate_product(ctx):
     _require_parent_link(ctx, "../catalog.json")
     _require_root_link(ctx, "../../catalog.json")
     _check_stac_links_rel_abs(ctx, include_item_child=False)
+
+    _require_provides(ctx)
 
     _assert(ctx, data.get("osc:type") == "product", "'osc:type' must be 'product'")
     _assert(ctx, isinstance(data.get("osc:project"), str), "'osc:project' must be a string")
@@ -367,8 +375,8 @@ def _validate_root(ctx):
         ctx["errors"].append("type must be 'Catalog'")
     if ctx["data"].get("id") != "osc":
         ctx["errors"].append("id must be 'osc'")
-    if ctx["data"].get("title") != "Open Science Catalog":
-        ctx["errors"].append("title must be 'Open Science Catalog'")
+    if ctx["data"].get("title") != "Open Science Catalogue":
+        ctx["errors"].append("title must be 'Open Science Catalogue'")
 
     _require_root_link(ctx, "./catalog.json")
     
@@ -464,6 +472,11 @@ def _validate_experiment(ctx):
     
     # _has_link_with_rel(ctx, "environment")
     # _has_link_with_rel(ctx, "input")
+
+def valida_data_collection(ctx):
+    '''TODO: deifine data collection requirements. This requires an update
+    to the OSC extension'''
+    pass
 
 
 def _validate_relative_schema(ctx, schema_file):
@@ -586,8 +599,16 @@ def validateOSCEntry(data: dict, catalog_root: Path) -> List[str]:
 
 
 def _validate_file(path, root):
+
+
+    # data-collection standards are not defined yet
+    # so skip
+    if '/data-collections/' in str(path):
+        return path, []
+    
     with open(path, 'r', encoding='utf-8') as f:
         stac_object = json.load(f)
+
     return path, validateOSCEntry(stac_object, root)
 
 

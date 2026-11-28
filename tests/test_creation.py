@@ -30,7 +30,7 @@ expected_project =  {
       "rel": "root",
       "href": "../../catalog.json",
       "type": "application/json",
-      "title": "Open Science Catalog"
+      "title": "Open Science Catalogue"
     },
     {
       "rel": "parent",
@@ -135,7 +135,7 @@ expected_product = {
       "rel": "root",
       "href": "../../catalog.json",
       "type": "application/json",
-      "title": "Open Science Catalog"
+      "title": "Open Science Catalogue"
     },
     {
       "rel": "parent",
@@ -250,6 +250,18 @@ expected_product = {
     "heat",
     "content",
     "altimetry"
+  ],
+  "providers": [
+      {
+      "name": "ASD",
+      "roles": ["producer"],
+      "url": "ORCID.com/ASD"
+      },
+      {
+      "name": "ASD2",
+      "roles": ["producer"],
+      "url": "ORCID.com/ASD2"
+      }    
   ]
 }
 
@@ -275,7 +287,7 @@ expected_workflow = {'id': '4datlantic-wf',
  'links': [{'rel': 'root',
    'href': '../../catalog.json',
    'type': 'application/json',
-   'title': 'Open Science Catalog'},
+   'title': 'Open Science Catalogue'},
   {'rel': 'parent',
    'href': '../catalog.json',
    'type': 'application/json',
@@ -319,7 +331,7 @@ expected_experiment = {'id': '4datlantic-experiment',
  'links': [{'rel': 'root',
    'href': '../../catalog.json',
    'type': 'application/json',
-   'title': 'Open Science Catalog'},
+   'title': 'Open Science Catalogue'},
   {'rel': 'parent',
    'href': '../catalog.json',
    'type': 'application/json',
@@ -408,7 +420,8 @@ def test_product_ohc():
             ),
             license_link='https://www.aviso.altimetry.fr/fileadmin/documents/data/License_Aviso.pdf',
             item_link=item_link,
-            item_title="Global Ocean Heat Content"
+            item_title="Global Ocean Heat Content",
+            authors=[("ASD", "ORCID.com/ASD"), ("ASD2", "ORCID.com/ASD2")]
         )
     )
 
