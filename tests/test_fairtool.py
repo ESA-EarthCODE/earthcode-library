@@ -92,12 +92,13 @@ def test_analyse_earthcare_frame_lightning_product():
 
     expected_result = ProductAuditResult(
         product_id="earthcare-frame-lightning",
-        via_href="https://opensciencedata.esa.int/stac-browser/#/external/https://s3.waw4-1.cloudferro.com/EarthCODE/Catalogs/storm-data/catalog.json",
+        via_href="doi.org/10.57780/esa-7c530aa",
         child_href="https://s3.waw4-1.cloudferro.com/EarthCODE/Catalogs/storm-data/catalog.json",
         has_doc=False,
         has_workflow=False,
         has_doi=True,
-        via_response_ok=True,
+        # doesnt work for direct DOIs
+        via_response_ok=False,
         child_response_ok=True,
         via_domain_ok=True,
         has_access_example=True,
