@@ -8,6 +8,7 @@ The FairTools build on top of the OSC validator, and  analyzes SpatioTemporal As
 
 For more details on community standards, visit the [EarthCODE FAIR and Open Science Best Practices Data Page](https://esa-earthcode.github.io/documentation/Community%20and%20Best%20Practices/FAIR%20and%20Open%20Science%20Best%20Practices/Data).
 
+
 ---
 
 ## FAIR Metrics and Calculation Logic
